@@ -17,7 +17,7 @@ This product is then added back to the original image to create an adversarial e
 <img src="https://latex.codecogs.com/gif.latex?\[x^{adv}&space;=&space;x&space;&plus;&space;\epsilon&space;\cdot&space;\sign(\nabla_{x}J(x,&space;y_{target}))&space;\]" title="\[x^{adv} = x + \epsilon \cdot \sign(\nabla_{x}J(x, y_{target})) \]" />
 </p>
 
-The parameters in the attack equation are as follows: x is the original image, <img src="https://latex.codecogs.com/gif.latex?$y_{target}$" title="$y_{target}$" /> is the adversarial class, J is the loss of the function, and .The attack is assessing the $L_{\infty}$ distance from a legitimate example to see if the maximum distance within this threshold crosses the classification boundary and incurs a misclassification.
+The parameters in the attack equation are as follows: x is the original image, <img src="https://latex.codecogs.com/gif.latex?$y_{target}$" title="$y_{target}$" /> is the adversarial class, and J is the loss of the function.The attack is assessing the <img src="https://latex.codecogs.com/gif.latex?$L_{\infty}$" title="$L_{\infty}$" /> distance from a legitimate example to see if the maximum distance within this threshold crosses the classification boundary and incurs a misclassification.
 
 
 The adversarial example from the attack should be such that to a human observer the image visually indistingushable from a legitimate example but a classifier would mislabel it. We have conducted preliminary experiments with MNIST on standard 5-layer LeNet CNN architecture with PyTorch, with 3 conv layers and 2 fully connected layers. This network achieves 99.2\% classification accuracy on the MNIST test set. 
