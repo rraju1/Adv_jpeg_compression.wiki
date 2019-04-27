@@ -24,3 +24,4 @@ The adversarial example from the attack should be such that to a human observer 
 <p align="center">
 [[https://github.com/rraju1/CS766_proj/blob/master/Accuracy_vs_FGSM_ep.png|alt=FGSM vs ep]]
 </p>
+The figure above indicates that the relationship between accuracy and <img src="https://latex.codecogs.com/gif.latex?$\epsilon$" title="$\epsilon$" /> is that as <img src="https://latex.codecogs.com/gif.latex?$\epsilon$" title="$\epsilon$" /> becomes stronger, the accuracy steadily is degrading. We now will explore the effect of applying JPEG compression on these adversarial images. 
