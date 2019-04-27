@@ -14,7 +14,7 @@ Add JPEG math stuff here
 We will now describe the Fast Gradient Sign Method (FGSM) attack. FGSM is an attack algorithm which takes the sign function of the gradient of the classification loss with respect to the input image and multiplies it by a scalar, $\epsilon$. 
 This product is then added back to the original image to create an adversarial example. The analytical form of this attack is given as: 
 
-!https://latex.codecogs.com/gif.latex?\[x^{adv}&space;=&space;x&space;&plus;&space;\epsilon&space;\cdot&space;\sign(\nabla_{x}J(x,&space;y_{target}))&space;\](FGSM)!
+![FGSM](https://latex.codecogs.com/gif.latex?\[x^{adv}&space;=&space;x&space;&plus;&space;\epsilon&space;\cdot&space;\sign(\nabla_{x}J(x,&space;y_{target}))&space;\])
 
 
 The attack is assessing the $L_{\infty}$ distance from a legitimate example to see if the maximum distance within this threshold crosses the classification boundary and incurs a misclassification.
