@@ -24,4 +24,7 @@ The adversarial example from the attack should be such that to a human observer 
 <p align="center">
 [[https://github.com/rraju1/CS766_proj/blob/master/Accuracy_vs_FGSM_ep.png|alt=FGSM vs ep]]
 </p>
-The figure above indicates that the relationship between accuracy and <img src="https://latex.codecogs.com/gif.latex?$\epsilon$" title="$\epsilon$" /> is that as <img src="https://latex.codecogs.com/gif.latex?$\epsilon$" title="$\epsilon$" /> becomes stronger, the accuracy steadily is degrading. We now will explore the effect of applying JPEG compression on these adversarial images. 
+The figure above indicates that the relationship between accuracy and <img src="https://latex.codecogs.com/gif.latex?$\epsilon$" title="$\epsilon$" /> is that as <img src="https://latex.codecogs.com/gif.latex?$\epsilon$" title="$\epsilon$" /> becomes stronger, the accuracy steadily is degrading. We now will explore the effect of applying JPEG compression on these adversarial images. Our intuition is that JPEG compression will be able to compress this imperceptible noise on these adversarial images.
+
+## Implementation
+We compress the MNIST digits in Matlab by adjusting the quality factor of the compression and then load these compressed images into PyTorch. Before testing the algorithm out onto adversarial images, we wanted to test the extent the compression would degrade the baseline accuracy of the network. If the accuracy is unacceptable, then there is no point in trying to apply to adversarial images.
