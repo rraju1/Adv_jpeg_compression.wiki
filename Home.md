@@ -23,7 +23,7 @@ The parameters in the attack equation are as follows: x is the original image, <
 The adversarial example from the attack should be such that to a human observer the image visually indistingushable from a legitimate example but a classifier would mislabel it. Below is an example of adversarial image that to a human observer would classify as a "2" but the CNN classifies as an "8".
 
 <p align="center">
-[[https://github.com/rraju1/CS766_proj/blob/master/Accuracy_vs_FGSM_ep.png|alt=FGSM vs ep]]
+[[https://github.com/rraju1/CS766_proj/blob/master/adv_diff.png|alt=adv_img_example]]
 </p>
 
 We have conducted preliminary experiments with MNIST on standard 5-layer LeNet CNN architecture with PyTorch, with 3 convolutional layers and 2 fully connected layers. This network achieves 99.2\% classification accuracy on the MNIST test set. We performed a parameter sweep to demonstrate the attack's effectiveness over different values of epsilon. We sample only the first 1000 images from the test set since the attack takes a considerable amount of time to run over the entire test set.
