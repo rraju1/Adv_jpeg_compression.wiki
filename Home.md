@@ -32,7 +32,7 @@ We have conducted preliminary experiments with MNIST on standard 5-layer LeNet C
 </p>
 The figure above indicates that the relationship between accuracy and <img src="https://latex.codecogs.com/gif.latex?$\epsilon$" title="$\epsilon$" /> is that as <img src="https://latex.codecogs.com/gif.latex?$\epsilon$" title="$\epsilon$" /> becomes stronger, the accuracy steadily is degrading. We now will explore the effect of applying JPEG compression on these adversarial images. Our intuition is that JPEG compression will be able to compress this imperceptible noise on these adversarial images.
 
-## Implementation/Results
+## Implementation/Results/Discussion
 We compress the MNIST digits in Matlab by adjusting the quality factor of the compression and then load these compressed images into PyTorch. Before testing the algorithm out onto adversarial images, we wanted to test the extent the compression would degrade the baseline accuracy of the network. If the accuracy is unacceptable, then there is no point in trying to apply the compression to adversarial images.
 <p align="center">
 [[https://github.com/rraju1/CS766_proj/blob/master/Accuracy_vs_compression.png|alt=Acc vs compr]]
@@ -40,8 +40,9 @@ We compress the MNIST digits in Matlab by adjusting the quality factor of the co
 In this figure above, lower quality factor translates into a more aggressive compression scheme being applied. We see that the worst compression scheme yields a classification accuracy of 94.5%, which is acceptable. 
 
 To generate the attack algorithm, we use the Foolbox Adverserial  ML library implementation of FGSM. We then run the attack algorithm on the subset of the first 1000 images and collect the original network predictions and the images that were misclassified. We save these into a file that Matlab can process and then apply the compression algorithm on these adversarial images.
-
 <p align="center">
 [[https://github.com/rraju1/CS766_proj/blob/master/JPEG_compression_vs_FGSM_compr.png|alt=Acc vs FGSM]]
 </p>
 In this figure, we run the FGSM attack with <img src="https://latex.codecogs.com/gif.latex?$\epsilon$" title="$\epsilon$" /> = 0.2 on the first 1000 images and find that classification accuracy drops to 38.9%. After applying the compression, we find that we are able recover the accuracy up to 70%. There does not seem to be any relationship between adjusting the quality factor and the classification accuracy other than the initial recovery benefit. This could be because FGSM is a relatively weak attack algorithm and any additional compression just is not useful. Based on this result, we can conclude that JPEG compression is able to recover some of the samples but is not enough to be consider a robust defense.
+
+For future work, we conducted our experiments in a manner that the attacker is not aware of the defense being used. This environment is known as a black-box setting which is strictly weaker than white-box setting where the attacker would have known that JPEG Compression is being used as a defense. As a result, we would like to analyze the limits of JPEG compression in this more difficult setting. In addition, we would want to explore more aggressive attack algorithms such as Projected Gradient Descent(PGD) attack and Carlini-Wagner(CWW) attack. 
