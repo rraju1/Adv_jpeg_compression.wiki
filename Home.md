@@ -37,4 +37,9 @@ We compress the MNIST digits in Matlab by adjusting the quality factor of the co
 <p align="center">
 [[https://github.com/rraju1/CS766_proj/blob/master/Accuracy_vs_compression.png|alt=Acc vs compr]]
 </p>
-In this figure above, lower quality factor translates into a more aggressive compression scheme being applied. We see that the worst compression scheme yields a classification accuracy of 94.5%, which is acceptable.
+In this figure above, lower quality factor translates into a more aggressive compression scheme being applied. We see that the worst compression scheme yields a classification accuracy of 94.5%, which is acceptable. We then run the attack algorithm on the subset of the first 1000 images and collect the original network predictions and the images that were misclassified. We save these into a file that Matlab can process and then apply the compression algorithm on these adversarial images.
+
+<p align="center">
+[[https://github.com/rraju1/CS766_proj/blob/master/JPEG_compression_vs_FGSM_compr.png|alt=Acc vs FGSM]]
+</p>
+In this figure, we run the FGSM attack on the first 1000 images and find that classification accuracy drops to 38.9%. After applying the compression, we find that we are able recover the accuracy up to 70%. 
