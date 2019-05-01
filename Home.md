@@ -42,4 +42,4 @@ In this figure above, lower quality factor translates into a more aggressive com
 <p align="center">
 [[https://github.com/rraju1/CS766_proj/blob/master/JPEG_compression_vs_FGSM_compr.png|alt=Acc vs FGSM]]
 </p>
-In this figure, we run the FGSM attack on the first 1000 images and find that classification accuracy drops to 38.9%. After applying the compression, we find that we are able recover the accuracy up to 70%. 
+In this figure, we run the FGSM attack with <img src="https://latex.codecogs.com/gif.latex?$\epsilon$" title="$\epsilon$" /> = 0.2 on the first 1000 images and find that classification accuracy drops to 38.9%. After applying the compression, we find that we are able recover the accuracy up to 70%. There does not seem to be any relationship between adjusting the quality factor and the classification accuracy other than the initial recovery benefit. This could be because FGSM is a relatively weak attack algorithm and any additional compression just is not useful. Based on this result, we can conclude that JPEG compression is able to recover some of the samples but is not enough to be consider a robust defense.
