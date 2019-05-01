@@ -37,4 +37,4 @@ We compress the MNIST digits in Matlab by adjusting the quality factor of the co
 <p align="center">
 [[https://github.com/rraju1/CS766_proj/blob/master/Accuracy_vs_compression.png|alt=Acc vs compr]]
 </p>
-In this figure above, lower quality factor translates a more aggressive compression scheme being applied. We see that the worst compression scheme yields a classification accuracy of 94.5%, which is acceptable.
+In this figure above, lower quality factor translates into a more aggressive compression scheme being applied. We see that the worst compression scheme yields a classification accuracy of 94.5%, which is acceptable.
