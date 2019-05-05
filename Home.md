@@ -2,14 +2,16 @@
 
 Machine learning has been ubiquitous in various fields like computer vision and speech recognition. Particularly, deep neural networks like convolution networks (CNN) have been able to reach recognition rates above human accuracy. However, despite these advancements, neural network classifiers have been found to be susceptible to so called adversarial images. These images are created by altering some pixels in the input space via an optimization algorithm so that a human cannot distinguish it from a natural image but a deep neural network will misclassify the input. This obviously has severe implications considering the rise of self-driving cars and computer vision systems being installed in industrial applications.
 
-In this project, we are interested in the impact of JPEG compression on adverserial images to evaluate if some robustness to perturbations in the input can be achieved at cost of small performance degradation in accuracy. We will present a description of the JPEG compression algorithm and the threat model that we use to generate these adverserial images. 
+In this project, we are interested in the impact of JPEG compression on adversarial images to evaluate if some robustness to perturbations in the input can be achieved at cost of small performance degradation in accuracy. We will present a description of the JPEG compression algorithm and the threat model that we use to generate these adversarial images. 
 
 ## JPEG Compression Algorithm
 
 JPEG is a common method of lossy compression for digital images. It is built on a related process to the Fourier transform called the _Discrete Cosine Transform_ (DCT). Instead of decomposing an image into frequency components, the DCT decomposes an image into a collection of orthogonal "basis images." Analytically, the DCT transforms the _NxN_ image _f(m,n)_ into the transform domain image _F(u,v)_ as
+
 <p align="center">
 [[https://github.com/rraju1/CS766_proj/blob/master/jpeg_eq1.PNG|alt=jpeg_eq]]
 </p>
+
 where _c(k)=1/sqrt(2)_ if _k=0_ and _c(k)=1_ for _k=/=0_.
 
 ## Adversarial images: Fast Sign Gradient Method (FGSM) Attack
@@ -23,7 +25,7 @@ This product is then added back to the original image to create an adversarial e
 The parameters in the attack equation are as follows: x is the original image, <img src="https://latex.codecogs.com/gif.latex?$y_{target}$" title="$y_{target}$" /> is the adversarial class, and J is the loss of the function.The attack is assessing the <img src="https://latex.codecogs.com/gif.latex?$L_{\infty}$" title="$L_{\infty}$" /> distance from a legitimate example to see if the maximum distance within this threshold crosses the classification boundary and incurs a misclassification.
 
 
-The adversarial example from the attack should be such that to a human observer the image visually indistingushable from a legitimate example but a classifier would mislabel it. Below is an example of adversarial image that to a human observer would classify as a "2" but the CNN classifies as an "8".
+The adversarial example from the attack should be such that to a human observer the image visually indistinguishable from a legitimate example but a classifier would mislabel it. Below is an example of adversarial image that to a human observer would classify as a "2" but the CNN classifies as an "8".
 
 <p align="center">
 [[https://github.com/rraju1/CS766_proj/blob/master/adv_diff.png|alt=adv_img_example]]
@@ -42,7 +44,7 @@ We compress the MNIST digits in Matlab by adjusting the quality factor of the co
 </p>
 In this figure above, lower quality factor translates into a more aggressive compression scheme being applied. We see that the worst compression scheme yields a classification accuracy of 94.5%, which is acceptable. 
 
-To generate the attack algorithm, we use the Foolbox Adverserial  ML library implementation of FGSM. We then run the attack algorithm on the subset of the first 1000 images and collect the original network predictions and the images that were misclassified. We save these into a file that Matlab can process and then apply the compression algorithm on these adversarial images.
+To generate the attack algorithm, we use the Foolbox Adversarial  ML library implementation of FGSM. We then run the attack algorithm on the subset of the first 1000 images and collect the original network predictions and the images that were misclassified. We save these into a file that Matlab can process and then apply the compression algorithm on these adversarial images.
 <p align="center">
 [[https://github.com/rraju1/CS766_proj/blob/master/JPEG_compression_vs_FGSM_compr.png|alt=Acc vs FGSM]]
 </p>
