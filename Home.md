@@ -12,7 +12,9 @@ JPEG is a common method of lossy compression for digital images. It is built on 
 [[https://github.com/rraju1/CS766_proj/blob/master/jpeg_eq1.PNG|alt=jpeg_eq]]
 </p>
 
-where _c(k)=1/sqrt(2)_ if _k=0_ and _c(k)=1_ for _k=/=0_.
+where _c(k)=1/sqrt(2)_ if _k=0_ and _c(k)=1_ for _k=/=0_. With JPEG compression, the coefficients are quantized and rounded, which sets the small values in the DCT bases to zero. This has the effect of removing information from the image without changing the perception of the image (or movie, etc.). 
+
+The quality factor of JPEG compression determines the compression ratio to be used. For this report, it is important to know that higher quality (such as _Q=100_) yields a low compression ratio (2.7:1) while a lower quality (such as _Q=25_) yields a high compression ratio (23:1) with noticeable artifacts.
 
 ## Adversarial images: Fast Sign Gradient Method (FGSM) Attack
 
