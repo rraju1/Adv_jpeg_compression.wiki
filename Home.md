@@ -6,8 +6,7 @@ In this project, we are interested in the impact of JPEG compression on adverser
 
 ## JPEG Compression Algorithm
 
-Add JPEG math stuff here
-
+JPEG is a common method of lossy compression for digital images. It is built on a related process to the Fourier transform called the \textit{Discrete Cosine Transform} (DCT). Instead of decomposing an image into frequency components, the DCT decomposes an image into a collection of orthogonal "basis images." Analytically, the DCT transforms the \(N\times N\) image \(f(m,n)\) into the transform domain image \(F(u,v)\) as
 
 ## Adverserial images: Fast Sign Gradient Method (FGSM) Attack
 
