@@ -18,8 +18,10 @@ Once the image has been transformed into the DCT domain, the coefficients are qu
 
 The quality factor of JPEG compression determines the compression ratio to be used. For this report, it is important to know that higher quality (such as _Q=100_) yields a low compression ratio (2.7:1) while a lower quality (such as _Q=25_) yields a high compression ratio (23:1) with noticeable artifacts.
 
+The below example demonstrates the effect of compression on an example image. Note that in the bottom left corner, many of the coefficients of the DCT have been set to zero as part of quantization and rounding.
+
 <p align="center">
-[[https://github.com/rraju1/CS766_proj/blob/master/compression_example.PNG|alt=compression_example]]
+[[https://github.com/rraju1/CS766_proj/blob/master/compression_example.png|alt=compression_example]]
 </p>
 
 ## Adversarial images: Fast Sign Gradient Method (FGSM) Attack
