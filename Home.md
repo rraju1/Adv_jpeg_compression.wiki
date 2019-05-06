@@ -16,7 +16,7 @@ where _c(k)=1/sqrt(2)_ if _k=0_ and _c(k)=1_ for _k=/=0_.
 
 Once the image has been transformed into the DCT domain, the coefficients are quantized with a quantization matrix and rounded, which sets the small values in the DCT bases to zero. This has the effect of removing information from the image without changing the perception of the image (or movie, etc.). To complete the algorithm, the rounded DCT image is dequantized for each block and the inverse DCT is performed to restore the compressed image.
 
-The quality factor of JPEG compression determines the compression ratio to be used. In the jpeg compression code, one can notice that there is part handling quality matrix formulation. As a high level idea, quality is scaled from 1 - 50, everything bigger than 50 will be scaled down to with that range. Quality 1 being the worst, and 50 being the best. Below is just an idea on how compression results change from qualify factor. 
+The quality factor of JPEG compression determines the compression ratio to be used. In the jpeg compression code, one can notice that there is part handling quality matrix formulation. As a high level idea, quality is scaled from 1 - 50, everything bigger than 50 will be scaled down to with that range. Quality 1 being the worst, and 50 being the best. Below is just an idea on how compression results change from qualify factor. Later sections will be showing how the quality factor affecting the recognition performance.
 
 <p align="center">
 [[https://github.com/rraju1/CS766_proj/blob/master/compression_examples.png|alt=compression_examples]]
