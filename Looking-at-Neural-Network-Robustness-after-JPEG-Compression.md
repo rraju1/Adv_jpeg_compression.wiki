@@ -1,6 +1,4 @@
-CS766 Final Project
 Ravi Raju(rraju2), Stephen Dennison(srdennison), Heng Zhuo(hzhuo2)
-
 
 ## Motivation and Problem Statement
 
